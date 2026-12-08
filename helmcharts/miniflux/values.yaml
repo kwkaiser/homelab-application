@@ -1,7 +1,7 @@
 miniflux:
   image:
     repository: miniflux/miniflux
-    tag: "2.3.5"
+    tag: "2.3.6"
 
 db:
   image:
