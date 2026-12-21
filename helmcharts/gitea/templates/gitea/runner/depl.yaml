@@ -45,7 +45,16 @@ spec:
             - |
               ln -sf xtables-nft-multi /sbin/iptables
               ln -sf xtables-nft-multi /sbin/ip6tables
-              exec dockerd-entrypoint.sh
+              dockerd-entrypoint.sh --default-address-pool base=10.200.0.0/16,size=24 &
+              pid=$!
+              trap 'kill -TERM $pid' TERM INT
+              until docker info >/dev/null 2>&1; do
+                kill -0 $pid 2>/dev/null || exit 1
+                sleep 1
+              done
+              docker network prune -f
+              wait $pid
+              wait $pid
           env:
           - name: DOCKER_TLS_CERTDIR
             value: /certs
