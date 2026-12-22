@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: searxng
+spec:
+  selector:
+    app: searxng
+    app.kubernetes.io/name: searxng
+  ports:
+    - protocol: TCP
+      name: searxng
+      port: 80
+      targetPort: 8080

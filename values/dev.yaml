@@ -72,6 +72,9 @@ dawarich:
 housing:
   enabled: false
 
+searxng:
+  enabled: false
+
 claw:
   enabled: true
   signal:

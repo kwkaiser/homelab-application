@@ -1,0 +1,4 @@
+searxng:
+  image:
+    repository: searxng/searxng
+    tag: "2026.12.18-d370bd309"

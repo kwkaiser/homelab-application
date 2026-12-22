@@ -133,3 +133,9 @@ dependencies:
     version: "0.1.0"
     repository: file://./helmcharts/claw
     condition: claw.enabled
+
+  # SearXNG (Metasearch engine, tailnet only)
+  - name: searxng
+    version: "0.1.0"
+    repository: file://./helmcharts/searxng
+    condition: searxng.enabled

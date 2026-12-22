@@ -43,6 +43,10 @@
     {
       "matchPackageNames": ["ghcr.io/zeroclaw-labs/zeroclaw"],
       "versioning": "regex:^all-features-v(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$"
+    },
+    {
+      "matchPackageNames": ["searxng/searxng"],
+      "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)-[0-9a-f]+$"
     }
   ]
 }
