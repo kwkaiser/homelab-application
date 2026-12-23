@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   annotations:
-    secret.reloader.stakater.com/reload: "linkwarden.db.connection.string,linkwarden.auth.secret"
+    secret.reloader.stakater.com/reload: "linkwarden.db.connection.string,linkwarden.auth.secret,linkwarden.oidc.clientid,linkwarden.oidc.clientsecret"
   name: linkwarden
 spec:
   selector:
@@ -53,6 +53,30 @@ spec:
 
             - name: NEXT_PUBLIC_RSS_POLLING_INTERVAL_MINUTES
               value: "1440"
+
+            - name: NEXT_PUBLIC_DISABLE_REGISTRATION
+              value: "true"
+
+            - name: NEXT_PUBLIC_AUTHENTIK_ENABLED
+              value: "true"
+
+            - name: AUTHENTIK_CUSTOM_NAME
+              value: Authentik
+
+            - name: AUTHENTIK_ISSUER
+              value: https://authentik.{{ .Values.global.domainName }}.{{ .Values.global.tld }}/application/o/linkwarden
+
+            - name: AUTHENTIK_CLIENT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: linkwarden.oidc.clientid
+                  key: value
+
+            - name: AUTHENTIK_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: linkwarden.oidc.clientsecret
+                  key: value
 
           readinessProbe:
             httpGet:
