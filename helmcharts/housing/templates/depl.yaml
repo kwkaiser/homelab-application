@@ -36,6 +36,7 @@ spec:
             - containerPort: 8080
 
           env:
+            {{- if .Values.server.otel.enabled }}
             - name: OTEL_EXPORTER_OTLP_ENDPOINT
               value: {{ .Values.server.otel.endpoint | quote }}
 
@@ -44,6 +45,7 @@ spec:
 
             - name: OTEL_SERVICE_NAME
               value: "housing"
+            {{- end }}
 
             - name: OPENROUTER_API_KEY
               valueFrom:

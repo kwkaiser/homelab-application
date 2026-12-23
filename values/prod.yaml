@@ -76,6 +76,9 @@ dawarich:
 
 housing:
   enabled: true
+  server:
+    otel:
+      enabled: false
 
 searxng:
   enabled: false

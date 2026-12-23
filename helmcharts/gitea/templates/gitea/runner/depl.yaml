@@ -9,6 +9,8 @@ spec:
     matchLabels:
       app: gitea-runner
   replicas: 1
+  strategy:
+    type: Recreate
   template:
     metadata:
       labels:
@@ -47,12 +49,18 @@ spec:
               ln -sf xtables-nft-multi /sbin/ip6tables
               dockerd-entrypoint.sh --default-address-pool base=10.200.0.0/16,size=24 &
               pid=$!
-              trap 'kill -TERM $pid' TERM INT
               until docker info >/dev/null 2>&1; do
                 kill -0 $pid 2>/dev/null || exit 1
                 sleep 1
               done
-              docker network prune -f
+              docker system prune -af --volumes
+              (
+                while sleep 21600; do
+                  docker system prune -af --volumes
+                done
+              ) &
+              prune_pid=$!
+              trap 'kill -TERM $pid $prune_pid 2>/dev/null' TERM INT
               wait $pid
               wait $pid
           env:

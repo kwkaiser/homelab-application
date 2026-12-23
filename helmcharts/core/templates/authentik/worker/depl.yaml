@@ -20,6 +20,30 @@ spec:
           persistentVolumeClaim:
             claimName: bulk-nfs
 
+      initContainers:
+        - name: cleanup-corrupt-tasks
+          image: {{ .Values.authentikDb.image.repository }}:{{ .Values.authentikDb.image.tag }}
+          resources:
+            requests:
+              memory: "16Mi"
+              cpu: "10m"
+            limits:
+              memory: "128Mi"
+              cpu: "250m"
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              until pg_isready -h authentikdb -U postgres -d postgres; do
+                sleep 2
+              done
+              psql -v ON_ERROR_STOP=1 -h authentikdb -U postgres -d postgres -c "DELETE FROM authentik_tasks_task WHERE state <> 'done' AND (message IS NULL OR length(message) = 0);"
+          env:
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: authentik.db.password
+                  key: value
+
       containers:
         - name: authentik-worker
           image: {{ .Values.authentik.image.repository }}:{{ .Values.authentik.image.tag }}

@@ -3,6 +3,7 @@ server:
     repository: git.kwkaiser.io/kwkaiser/housing
     tag: "1.0.30"
   otel:
+    enabled: true
     endpoint: "http://otel-collector:4318"
 
 web:
