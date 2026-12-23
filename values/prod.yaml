@@ -40,6 +40,8 @@ miniflux:
 
 linkwarden:
   enabled: true
+  sync:
+    collectionId: "1"
 
 media:
   enabled: false
