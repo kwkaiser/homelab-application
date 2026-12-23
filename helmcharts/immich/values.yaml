@@ -1,12 +1,12 @@
 server:
   image:
     repository: ghcr.io/immich-app/immich-server
-    tag: "v3.3.6"
+    tag: "v4.0.1"
 
 machineLearning:
   image:
     repository: ghcr.io/immich-app/immich-machine-learning
-    tag: "v3.3.5"
+    tag: "v4.0.1"
 
 db:
   image:
