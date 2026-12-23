@@ -39,7 +39,7 @@ miniflux:
   enabled: true
 
 linkwarden:
-  enabled: true
+  enabled: false
   sync:
     collectionId: "1"
 
