@@ -61,12 +61,6 @@ spec:
                       name: miniflux.db.password
                       key: value
 
-                - name: LINKWARDEN_DB_PASSWORD
-                  valueFrom:
-                    secretKeyRef:
-                      name: linkwarden.db.password
-                      key: value
-
                 - name: GITEA_DB_PASSWORD
                   valueFrom:
                     secretKeyRef:
@@ -154,12 +148,6 @@ spec:
                   valueFrom:
                     secretKeyRef:
                       name: miniflux.db.password
-                      key: value
-
-                - name: LINKWARDEN_DB_PASSWORD
-                  valueFrom:
-                    secretKeyRef:
-                      name: linkwarden.db.password
                       key: value
 
                 - name: GITEA_DB_PASSWORD
