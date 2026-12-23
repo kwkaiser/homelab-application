@@ -42,7 +42,7 @@ media:
   enabled: false
 
 observability:
-  enabled: true
+  enabled: false
 
 vpn:
   enabled: false
@@ -73,10 +73,10 @@ housing:
   enabled: true
 
 searxng:
-  enabled: true
+  enabled: false
 
 claw:
-  enabled: true
+  enabled: false
   signal:
     account: "+13479034165"
     allowedPeers: ["+18023717559", "f52894cf-7236-4306-90c8-fedb7e524557"]
