@@ -30,7 +30,7 @@ spec:
               memory: "256Mi"
               cpu: "50m"
             limits:
-              memory: "1Gi"
+              memory: "2Gi"
               cpu: "1500m"
           ports:
             - containerPort: 3000
@@ -53,6 +53,12 @@ spec:
 
             - name: NEXT_PUBLIC_RSS_POLLING_INTERVAL_MINUTES
               value: "1440"
+
+            - name: ARCHIVE_TAKE_COUNT
+              value: "1"
+
+            - name: MALLOC_ARENA_MAX
+              value: "2"
 
             - name: NEXT_PUBLIC_DISABLE_REGISTRATION
               value: "true"
