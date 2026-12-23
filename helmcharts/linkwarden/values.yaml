@@ -7,3 +7,12 @@ db:
   image:
     repository: postgres
     tag: "17.11-alpine"
+
+sync:
+  image:
+    repository: alpine
+    tag: "3.24.4"
+  schedule: "*/15 * * * *"
+  collectionId: ""
+  tag: "miniflux"
+  delaySeconds: 1

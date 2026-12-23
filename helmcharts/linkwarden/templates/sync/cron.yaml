@@ -1,0 +1,77 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  annotations:
+    secret.reloader.stakater.com/reload: "miniflux.api.token,linkwarden.api.token"
+  name: linkwarden-miniflux-sync
+spec:
+  schedule: {{ .Values.sync.schedule | quote }}
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      ttlSecondsAfterFinished: 120
+      template:
+        spec:
+          restartPolicy: Never
+          volumes:
+            - name: state
+              persistentVolumeClaim:
+                claimName: bulk-nfs
+
+            - name: sync-scripts
+              configMap:
+                name: linkwarden-sync-scripts
+                defaultMode: 0755
+                items:
+                  - key: sync.sh
+                    path: sync.sh
+
+          containers:
+            - name: linkwarden-miniflux-sync
+              image: {{ .Values.sync.image.repository }}:{{ .Values.sync.image.tag }}
+              resources:
+                requests:
+                  memory: "32Mi"
+                  cpu: "10m"
+                limits:
+                  memory: "128Mi"
+                  cpu: "250m"
+              command: ["/bin/sh", "/scripts/sync.sh"]
+
+              env:
+                - name: MINIFLUX_URL
+                  value: "http://miniflux.default.svc.cluster.local"
+
+                - name: LINKWARDEN_URL
+                  value: "http://linkwarden.default.svc.cluster.local"
+
+                - name: LINKWARDEN_COLLECTION_ID
+                  value: {{ .Values.sync.collectionId | quote }}
+
+                - name: LINKWARDEN_TAG
+                  value: {{ .Values.sync.tag | quote }}
+
+                - name: SYNC_DELAY_SECONDS
+                  value: {{ .Values.sync.delaySeconds | quote }}
+
+                - name: MINIFLUX_API_TOKEN
+                  valueFrom:
+                    secretKeyRef:
+                      name: miniflux.api.token
+                      key: value
+
+                - name: LINKWARDEN_API_TOKEN
+                  valueFrom:
+                    secretKeyRef:
+                      name: linkwarden.api.token
+                      key: value
+
+              volumeMounts:
+                - name: state
+                  mountPath: /state
+                  subPath: application/linkwarden/sync
+
+                - name: sync-scripts
+                  mountPath: /scripts
+                  readOnly: true
