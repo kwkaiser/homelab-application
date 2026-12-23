@@ -14,7 +14,7 @@ signalCli:
 init:
   image:
     repository: alpine
-    tag: "3.24.4"
+    tag: "3.25.0"
 
 signal:
   account: ""
