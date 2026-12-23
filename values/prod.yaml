@@ -38,6 +38,9 @@ sparkyfitness:
 miniflux:
   enabled: true
 
+linkwarden:
+  enabled: true
+
 media:
   enabled: false
 

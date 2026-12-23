@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: linkwardendb
+spec:
+  selector:
+    app: linkwardendb
+    app.kubernetes.io/name: linkwardendb
+  ports:
+    - protocol: TCP
+      port: 5432
+      targetPort: 5432
