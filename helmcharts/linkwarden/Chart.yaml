@@ -1,0 +1,6 @@
+apiVersion: v2
+name: linkwarden
+description: Linkwarden bookmark manager with PostgreSQL database
+type: application
+version: 0.1.0
+appVersion: "2.18.0"

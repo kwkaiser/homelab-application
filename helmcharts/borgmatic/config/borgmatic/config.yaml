@@ -13,6 +13,7 @@ source_directories:
   # - /bulk/application/sonarr        # not deployed on hetzner
   - /bulk/application/immich/media
   - /bulk/application/mealie/app
+  - /bulk/application/linkwarden/data
   - /bulk/application/syncthing
   - /bulk/application/authentik
   - /bulk/application/sparkyfitness/uploads
@@ -35,6 +36,12 @@ postgresql_databases:
     hostname: minifluxdb
     username: postgres
     password: ${MINIFLUX_DB_PASSWORD}
+    format: tar
+
+  - name: postgres
+    hostname: linkwardendb
+    username: postgres
+    password: ${LINKWARDEN_DB_PASSWORD}
     format: tar
 
   - name: postgres
