@@ -51,6 +51,9 @@ spec:
                   name: housing.openrouter.api.key
                   key: value
 
+            - name: HOUSING_ASSESS_MODEL
+              value: "anthropic/claude-haiku-5.5"
+
             - name: APIFY_TOKEN
               valueFrom:
                 secretKeyRef:
