@@ -3,7 +3,7 @@ kind: CronJob
 metadata:
   name: borgmatic
 spec:
-  schedule: "0 4 * * *"
+  schedule: "30 2 * * *"
   timeZone: America/New_York
   concurrencyPolicy: Forbid
   jobTemplate:

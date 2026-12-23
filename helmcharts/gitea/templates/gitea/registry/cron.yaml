@@ -6,6 +6,7 @@ metadata:
   name: gitea-registry-prune
 spec:
   schedule: "30 23 * * *"
+  timeZone: America/New_York
   concurrencyPolicy: Forbid
   jobTemplate:
     spec:

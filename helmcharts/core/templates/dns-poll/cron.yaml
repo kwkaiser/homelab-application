@@ -5,6 +5,7 @@ metadata:
   name: dns-poll
 spec:
   schedule: "0 */12 * * *"
+  timeZone: America/New_York
   concurrencyPolicy: Forbid
   jobTemplate:
     spec:
