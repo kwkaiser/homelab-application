@@ -26,7 +26,7 @@ renovate:
 renovateNix:
   image:
     repository: nixos/nix
-    tag: "2.36.0"
+    tag: "2.36.1"
 
 registry:
   image:
