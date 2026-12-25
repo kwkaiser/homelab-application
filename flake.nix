@@ -8,32 +8,38 @@
     # that package to the last known-good revision instead of pinning the
     # whole devshell to it.
     nixpkgs-certbot.url = "github:NixOS/nixpkgs/nixos-24.11";
-    flake-utils.url = "github:numtide/flake-utils";
   };
 
-  outputs = {
-    self,
-    nixpkgs,
-    nixpkgs-certbot,
-    flake-utils,
-  }:
-    flake-utils.lib.eachDefaultSystem (system: let
-      pkgs = import nixpkgs {inherit system;};
-      pkgs-certbot = import nixpkgs-certbot {inherit system;};
-      certbot-cloudflare = pkgs-certbot.certbot.withPlugins (cps: [cps.certbot-dns-cloudflare]);
-    in {
-      devShells.default = pkgs.mkShell {
-        buildInputs = with pkgs; [
-          go-task
-          secretspec
-          certbot-cloudflare
-          yq-go
-          jq
-          kubernetes-helm
-          kubectl
-          kubeconform
-          uv
-        ];
-      };
-    });
+  outputs =
+    { self, nixpkgs, nixpkgs-certbot, ... }:
+    let
+      lib = nixpkgs.lib;
+      eachSystem = lib.genAttrs lib.systems.flakeExposed;
+      pkgsFor = system: nixpkgs.legacyPackages.${system};
+    in
+    {
+      devShells = eachSystem (
+        system:
+        let
+          pkgs = pkgsFor system;
+          pkgs-certbot = nixpkgs-certbot.legacyPackages.${system};
+          certbot-cloudflare = pkgs-certbot.certbot.withPlugins (cps: [ cps.certbot-dns-cloudflare ]);
+        in
+        {
+          default = pkgs.mkShell {
+            buildInputs = with pkgs; [
+              go-task
+              secretspec
+              certbot-cloudflare
+              yq-go
+              jq
+              kubernetes-helm
+              kubectl
+              kubeconform
+              uv
+            ];
+          };
+        }
+      );
+    };
 }
