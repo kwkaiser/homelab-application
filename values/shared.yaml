@@ -2,6 +2,8 @@
 core:
   authelia:
     enabled: true
+  nixCache:
+    host: "127.0.0.1"
 
 ## Gitea values
 gitea:

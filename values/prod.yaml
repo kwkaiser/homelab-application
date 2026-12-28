@@ -16,6 +16,8 @@ core:
     enabled: false
   nginx:
     tailnetIP: 100.70.6.57
+  nixCache:
+    host: 100.70.6.57
 
 dashy:
   enabled: false
